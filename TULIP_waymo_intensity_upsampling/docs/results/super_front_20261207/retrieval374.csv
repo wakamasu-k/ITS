@@ -1,0 +1,10 @@
+condition,metric,hits,queries
+observed16,strict_hit@10,277,374
+observed16,soft_t2m_hit@10,324,374
+observed16,soft_t5m_hit@10,343,374
+nearest,strict_hit@10,269,374
+nearest,soft_t2m_hit@10,318,374
+nearest,soft_t5m_hit@10,334,374
+super,strict_hit@10,276,374
+super,soft_t2m_hit@10,329,374
+super,soft_t5m_hit@10,349,374
