@@ -1,0 +1,16 @@
+{
+  "queries": 507,
+  "identical_query_and_hit_flags": [
+    "pair_id",
+    "q_cam_png",
+    "gt_index_db",
+    "strict_hit@10",
+    "soft_t2m_hit@10",
+    "soft_t5m_hit@10"
+  ],
+  "hits": {
+    "strict_hit@10": 396,
+    "soft_t2m_hit@10": 458,
+    "soft_t5m_hit@10": 482
+  }
+}
