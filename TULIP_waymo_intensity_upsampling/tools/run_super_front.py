@@ -240,6 +240,35 @@ def summarize(args):
                              hits=int(hit.sum()), gained=int((hit & ~prior).sum()),
                              lost=int((~hit & prior).sum())))
     pd.DataFrame(rows).to_csv(args.out / f"xy_{args.mode}_comparison.csv", index=False)
+    if len(reference) == 507:
+        report_507(args, rows)
+
+
+def report_507(args, main_rows):
+    if not args.reference_507:
+        raise ValueError("507-query reporting requires the saved fixed selection references")
+    sources = pd.read_csv(args.reference_507 / "vote_comparison.csv")
+    sources = sources.loc[sources.scope == "all"].set_index("condition")
+    original = pd.read_csv(args.reference_507 / "comparison.csv").set_index("condition")
+    rows = []
+    for name in ("observed16", "plane_depth_only"):
+        for selector, table in (("inlier_count", original), ("near_tie", sources)):
+            for threshold in (1, 2):
+                rows.append(dict(condition=name, selector=selector, threshold_m=threshold,
+                                 queries=507, hits=int(table.loc[name, f"xy_{threshold}m"])))
+    for row in main_rows:
+        if row["condition"] != "observed16":
+            rows.append({key: row[key] for key in ("condition", "threshold_m", "queries", "hits")}
+                         | {"selector": "inlier_count"})
+    for name in METHODS:
+        vote = pd.read_csv(args.out / name / args.mode / "near_tie.csv")
+        if len(vote) != 507 or not vote.query_index.is_unique:
+            raise ValueError(f"Invalid 507-query voting result: {name}")
+        for threshold in (1, 2):
+            hit = vote[f"vote_hit_{threshold}m"].astype(str).str.lower().isin(("true", "1"))
+            rows.append(dict(condition=name, selector="near_tie", threshold_m=threshold,
+                             queries=len(vote), hits=int(hit.sum())))
+    pd.DataFrame(rows).to_csv(args.out / f"xy_{args.mode}_507_with_references.csv", index=False)
 
 
 def main():
@@ -247,7 +276,7 @@ def main():
     parser.add_argument("stage", choices=("prepare", "retrieve", "dense", "summarize"))
     parser.add_argument("--out", required=True, type=lambda p: Path(p).resolve())
     for flag in ("source", "maps", "weights", "retrieval-template", "baseline-retrieval", "baseline-top10",
-                 "baseline-dense"):
+                 "baseline-dense", "reference-507"):
         parser.add_argument(f"--{flag}", type=lambda p: Path(p).resolve())
     parser.add_argument("--queries", type=int, choices=(374, 507))
     parser.add_argument("--limit", type=int, default=0)

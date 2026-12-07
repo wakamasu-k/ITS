@@ -13,6 +13,7 @@ project=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 root=$(dirname -- "$project")
 validation=/mnt/w/its_outputs/priority_validation374_d5nms6
 template="$validation/retrieval/command.json"
+references=()
 case "$queries" in
   374)
     source=/mnt/w/its_outputs/priority_validation374_abc_gXMLfD/A
@@ -29,6 +30,7 @@ case "$queries" in
     baseline="$project/outputs/A_retrieval_top10_stage1_fp16_20261020"
     baseline_top10="$baseline/all507.csv"
     baseline_dense="$baseline/all507_pnp/integrated_per_query.csv"
+    references=(--reference-507 "$project/outputs/plane_depth_only_fixed_top10507_20261203")
     ;;
   *) echo "Expected 374 or 507" >&2; exit 2 ;;
 esac
@@ -39,4 +41,4 @@ export OPENBLAS_NUM_THREADS=${OPENBLAS_NUM_THREADS:-2}
 exec "$root/.venv_waymo/bin/python" -u "$project/tools/run_super_front.py" "$stage" \
   --out "$out" --queries "$queries" --source "$source" --maps "$maps" \
   --retrieval-template "$template" --baseline-retrieval "$baseline_retrieval" \
-  --baseline-top10 "$baseline_top10" --baseline-dense "$baseline_dense" "$@"
+  --baseline-top10 "$baseline_top10" --baseline-dense "$baseline_dense" "${references[@]}" "$@"
