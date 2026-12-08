@@ -1,0 +1,7 @@
+condition,threshold_m,queries,hits,gained,lost
+observed16,1,374,276,0,0
+observed16,2,374,300,0,0
+nearest,1,374,271,14,19
+nearest,2,374,304,12,8
+super,1,374,271,10,15
+super,2,374,305,9,4

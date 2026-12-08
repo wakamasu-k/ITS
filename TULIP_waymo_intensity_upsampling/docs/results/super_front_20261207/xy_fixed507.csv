@@ -1,0 +1,17 @@
+condition,selector,threshold_m,queries,hits
+observed16,inlier_count,1,507,332
+observed16,inlier_count,2,507,422
+observed16,near_tie,1,507,357
+observed16,near_tie,2,507,428
+plane_depth_only,inlier_count,1,507,336
+plane_depth_only,inlier_count,2,507,425
+plane_depth_only,near_tie,1,507,362
+plane_depth_only,near_tie,2,507,432
+nearest,inlier_count,1,507,330
+nearest,inlier_count,2,507,423
+super,inlier_count,1,507,336
+super,inlier_count,2,507,418
+nearest,near_tie,1,507,345
+nearest,near_tie,2,507,429
+super,near_tie,1,507,352
+super,near_tie,2,507,426
